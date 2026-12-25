@@ -17,6 +17,8 @@ beforeAll(async () => {
   for (const t of [...fast, slow, failed]) expect((await app.push(t.body)).status).toBe(200);
   // A span is searchable a second after it arrives in tests (30 seconds by default).
   await until(async () => (await app.get(`/api/v1/traces?${window()}&limit=100`)).traces?.length === 8);
+  // A trace is listed once its first spans are searchable; the tests open this one with all of them.
+  await until(async () => (await app.get(`/jaeger/api/traces/${slow.traceId}`)).data?.[0]?.spans.length === 7);
 }, 40_000);
 afterAll(() => app.close());
 

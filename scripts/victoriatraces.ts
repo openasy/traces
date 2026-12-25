@@ -9,12 +9,12 @@ import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSy
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-export const VERSION = "v0.12.1";
+export const VERSION = "v0.13.0";
 /** sha256 of each release archive, from victoria-traces-<platform>-<version>_checksums.txt. Change with VERSION. */
 const SHA256: Record<string, string> = {
-  "linux-amd64": "966c01559cc3f3452bae136106ec24c484f2383c4c4f9b51ebf2f6c4163721ba",
-  "linux-arm64": "c08454c06f6db0a22f70c7d35ab0611e9dfee9db4143228ea56f4987399fece3",
-  "darwin-arm64": "e706b527c55551af65faee1db8b45e0e094d36f79d5e2482bf427ca04b350b63",
+  "linux-amd64": "789e006d076f3c8b99de7bb1d0277024a7db776db0294d1c27fcc5422d98c4bc",
+  "linux-arm64": "210bc863666865ba9a4ff0a19901318042da0c474d248fec69ca71c07b1e5f7a",
+  "darwin-arm64": "b0553e27fa77d979ab14032a3463dab5464776883cfb0bdc61fd071db93b8650",
 };
 
 const ARCH: Record<string, string> = { x64: "amd64", arm64: "arm64" };

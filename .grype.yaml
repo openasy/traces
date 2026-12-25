@@ -1,0 +1,18 @@
+# Read by the vulnerability scan in CI (ADR 0027). VictoriaTraces v0.13.0, the latest release, is built with a Go version and modules from
+# before these were fixed. Update it and delete these lines when its next release is out.
+ignore:
+  - vulnerability: GHSA-fpmh-frq8-7rj8
+    package:
+      location: /app/vendor/victoria-traces
+  - vulnerability: GO-2026-7037
+    package:
+      location: /app/vendor/victoria-traces
+  - vulnerability: GO-2026-7038
+    package:
+      location: /app/vendor/victoria-traces
+  - vulnerability: GO-2026-7051
+    package:
+      location: /app/vendor/victoria-traces
+  - vulnerability: GO-2026-7052
+    package:
+      location: /app/vendor/victoria-traces
