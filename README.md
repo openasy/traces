@@ -87,6 +87,8 @@ are on http://localhost:8080, the API reference at http://localhost:8080/api/doc
 | `PORT` | `8080` | HTTP port |
 | `TRACES_PUBLIC_URL` | `http://localhost:8080` | The address people open, with `https://` behind your TLS proxy |
 | `OPENASY_PRODUCTS` | | The install's OpenAsy products: the product switcher, and links to Logs |
+| `OPENASY_BACKUP_DIR` | `backups/` next to the database | Where the encrypted copies of the database go, one a day and one before each upgrade. Better on another disk; [how to restore one](https://github.com/openasy/auth#backups) |
+| `OPENASY_BACKUP_KEEP` | `7,4,12` | How many daily, weekly and monthly copies to keep, or `off` |
 | `TRACES_INGEST_TOKEN` | | Lets SDKs and collectors push spans and nothing else. An API token with the editor role works too |
 | `TRACES_RETENTION_DAYS` | `7` | How long spans are kept; no window reaches back further |
 | `TRACES_MAX_DISK_PERCENT` | `90` | Above this use of the volume the oldest days go first. `0` leaves only the retention |

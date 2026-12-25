@@ -15,9 +15,34 @@ import {
   useThemePreference,
   type ProductId,
 } from "@openasy/ui";
-import { AccountSettings, AuthGate, MembersSettings, SignInSettings, TokensSettings, useAccountMenu, useAuth, useInstallBrand } from "@openasy/auth/react";
+import {
+  AccountSettings,
+  AuditLog,
+  AuthGate,
+  BackupsSettings,
+  MembersSettings,
+  SignInSettings,
+  TokensSettings,
+  useAccountMenu,
+  useAuth,
+  useInstallBrand,
+} from "@openasy/auth/react";
 import colophon from "virtual:openasy-colophon";
-import { Boxes, GitCompare, KeyRound, LogIn, LogOut, Route as RouteIcon, Share2, UserRound, Users, Waypoints, Wrench } from "lucide-react";
+import {
+  Boxes,
+  DatabaseBackup,
+  GitCompare,
+  KeyRound,
+  LogIn,
+  LogOut,
+  Route as RouteIcon,
+  ScrollText,
+  Share2,
+  UserRound,
+  Users,
+  Waypoints,
+  Wrench,
+} from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ProductLink, Summary } from "./api.ts";
 import { useT, setViewerLocale } from "./i18n.ts";
@@ -27,7 +52,21 @@ import { ComparePage, EndpointsPage, ServicePage, ServicesPage } from "./service
 import { Code, useApi } from "./shared.tsx";
 import { TracePage, TracesPage } from "./traces.tsx";
 
-const PAGES = ["services", "map", "traces", "endpoints", "compare", "setup", "account", "members", "signin", "tokens", "about"] as const;
+const PAGES = [
+  "services",
+  "map",
+  "traces",
+  "endpoints",
+  "compare",
+  "setup",
+  "account",
+  "members",
+  "signin",
+  "tokens",
+  "audit-log",
+  "backups",
+  "about",
+] as const;
 type Page = (typeof PAGES)[number];
 type Route = { page: Page } | { page: "service"; name: string } | { page: "trace"; id: string };
 /** The first path segments that are pages of this UI, for followLinks. */
@@ -91,7 +130,7 @@ datasources:
 // ---------------------------------------------------------------- Shell
 
 /** Account, Members, Sign-in and API tokens: the screens come from @openasy/auth. */
-function SettingsPage({ page }: { page: "account" | "members" | "signin" | "tokens" }) {
+function SettingsPage({ page }: { page: "account" | "members" | "signin" | "tokens" | "audit-log" | "backups" }) {
   const t = useT();
   const { signOut, can } = useAuth();
   if (page !== "account" && !can("admin")) return <EmptyState title={t("settingsPage.adminsOnly")}>{t("settingsPage.askAnAdmin")}</EmptyState>;
@@ -108,7 +147,19 @@ function SettingsPage({ page }: { page: "account" | "members" | "signin" | "toke
           )
         }
       />
-      {page === "account" ? <AccountSettings /> : page === "members" ? <MembersSettings /> : page === "signin" ? <SignInSettings /> : <TokensSettings />}
+      {page === "account" ? (
+        <AccountSettings />
+      ) : page === "members" ? (
+        <MembersSettings />
+      ) : page === "signin" ? (
+        <SignInSettings />
+      ) : page === "tokens" ? (
+        <TokensSettings />
+      ) : page === "audit-log" ? (
+        <AuditLog />
+      ) : (
+        <BackupsSettings />
+      )}
     </>
   );
 }
@@ -189,12 +240,20 @@ function Product() {
           { id: "members", label: msg("product.members"), icon: Users },
           { id: "signin", label: msg("product.signIn"), icon: LogIn },
           { id: "tokens", label: msg("product.apiTokens"), icon: KeyRound },
+          { id: "audit-log", label: msg("product.auditLog"), icon: ScrollText },
+          { id: "backups", label: msg("product.backups"), icon: DatabaseBackup },
         ]
       : []),
     { id: "account", label: msg("product.account"), icon: UserRound },
   ];
   const roleName = me.user.role.charAt(0).toUpperCase() + me.user.role.slice(1);
-  const settings = route.page === "account" || route.page === "members" || route.page === "signin" || route.page === "tokens";
+  const settings =
+    route.page === "account" ||
+    route.page === "members" ||
+    route.page === "signin" ||
+    route.page === "tokens" ||
+    route.page === "audit-log" ||
+    route.page === "backups";
   const active = route.page === "service" ? "services" : route.page === "trace" ? "traces" : route.page;
   const retentionDays = summary?.storage.retentionDays ?? 7;
 
@@ -219,7 +278,7 @@ function Product() {
       onLanguageChange={(code) => setLocale(toLocale(code))}
     >
       {settings ? (
-        <SettingsPage page={route.page as "account" | "members" | "signin" | "tokens"} />
+        <SettingsPage page={route.page as "account" | "members" | "signin" | "tokens" | "audit-log" | "backups"} />
       ) : !summary ? (
         <EmptyState title={msg("product.loading")} icon={<Waypoints />}>
           {msg("product.reading")}
